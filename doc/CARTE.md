@@ -45,3 +45,22 @@ Coller le resultat sous l'en-tete, puis remplir la seule colonne rend.
 ## Points opaques (question 8)
 
 - ligne NN : que vaut ... quand ... ?
+
+## Fiches des deux échecs pytest (questions 2 et 3)
+
+### D1 - `test_d1_somme_egale_total_lines`
+
+- Fonction importée et testée : `d1_requetes_par_ip(entrees, top_ips)`.
+- Assertion pytest : `AssertionError: assert 3 == 6` ; attendu `6`, reçu `3`.
+- `logwatch.py`, ligne 120 : `if e["statut"] < 400:          # on ne compte que les requetes servies`
+- Ce que fait la ligne 120 : elle n'ajoute une requête au compteur que si son statut est inférieur à 400, et écarte donc les réponses 401, 404 et 500 du test.
+- Ce que le README attend : D1 compte toutes les requêtes, quel que soit leur code de réponse, pour que la somme égale `total_lines`.
+
+### D3 - `test_d3_ignore_url_legitime`
+
+- Fonction importée et testée : `d3_scan(entrees, seuil)`.
+- Assertion pytest : attendu `[]`, reçu une liste contenant une alerte (`ip: 10.0.0.x`, `nb_urls: 6`) avec les six URL légitimes testées.
+- `logwatch.py`, ligne 47 : `MOTIFS_SCAN = ["wp-admin", "wp-login", "phpmyadmin", ".env", ".git", "../", "xmlrpc", "admin"]`
+- `logwatch.py`, ligne 147 : `if any(motif in url for motif in MOTIFS_SCAN):`
+- Ce que font les lignes 47 et 147 : D3 considère une URL suspecte dès qu'elle contient l'un des motifs, dont la sous-chaîne générique `admin`, ce qui fait aussi correspondre les URL légitimes du test.
+- Ce que le README attend : D3 signale les URL typiques d'un scanner, et les pages légitimes du site ne doivent jamais apparaître.
